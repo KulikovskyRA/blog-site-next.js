@@ -1,6 +1,11 @@
+import { notFound } from "next/navigation";
+
 export const instant = false;
 
-type TPostPage = { params: Promise<{ id: string }> };
+type TPostPage = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string>>;
+};
 type ApiPost = { title: string; body: string };
 
 async function getPost(id: string): Promise<ApiPost | null> {
@@ -20,12 +25,13 @@ async function getPost(id: string): Promise<ApiPost | null> {
   }
 }
 
-export default async function PostsPage({ params }: TPostPage) {
+export default async function PostsPage({ params, searchParams }: TPostPage) {
   const { id } = await params;
   const postData = await getPost(id);
+  const searchParamsData = await searchParams;
 
   if (!postData) {
-    return <p>Не удалось загрузить пост.</p>;
+    notFound();
   }
 
   return (
@@ -36,6 +42,7 @@ export default async function PostsPage({ params }: TPostPage) {
         </h1>
 
         <p className="text-lg leading-8 text-zinc-700">{postData.body}</p>
+        <p>{`Доп. параметры: ${JSON.stringify(searchParamsData)}`}</p>
       </div>
     </article>
   );
