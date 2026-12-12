@@ -1,18 +1,14 @@
 "use client";
-import Link from "next/link";
 
-const error = () => {
+const error = ({ retry }: { retry: () => void }) => {
   return (
-    <div
-      role="alert"
-      className="rounded-md border border-red-200 bg-red-50 px-10 py-8 text-red-800 mx-10 my-10 text-center"
-    >
-      <p>
+    <div className="flex, justify-center w-[100%]" role="alert">
+      <div className="rounded-md border border-red-200 bg-red-50 px-10 py-8 text-red-800 mx-10 my-10 text-center">
         Не удалось загрузить пост, попробуйте{" "}
-        <Link className="text-blue-800 hover:text-blue-700 " href={`/posts`}>
+        <p className="text-blue-800 hover:text-blue-700 " onClick={retry}>
           перезагрузиться
-        </Link>
-      </p>
+        </p>
+      </div>
     </div>
   );
 };
