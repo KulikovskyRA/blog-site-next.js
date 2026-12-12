@@ -28,6 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
             {children}
           </main>
+
+          <footer className="flex h-14 items-center border-t text-zinc-500 sm:px-6`">
+            2026 All rights reserved
+          </footer>
         </div>
       </body>
     </html>
