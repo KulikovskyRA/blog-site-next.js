@@ -25,13 +25,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-          <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-            {children}
-          </main>
+          <div className="flex w-full max-w-3xl flex-1 flex-col bg-white dark:bg-black">
+            <main className="flex flex-1 flex-col items-center px-6 py-8 sm:items-start sm:px-16">
+              {children}
+            </main>
 
-          <footer className="flex h-14 items-center border-t text-zinc-500 sm:px-6`">
-            2026 All rights reserved
-          </footer>
+            <footer className="flex items-center justify-center px-6 py-4 text-zinc-500 sm:justify-start sm:px-16 text-xs">
+              2026 All rights reserved
+            </footer>
+          </div>
         </div>
       </body>
     </html>
