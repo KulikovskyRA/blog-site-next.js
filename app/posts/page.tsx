@@ -9,7 +9,7 @@ type ApiPost = {
 
 export default function PostsPage() {
   return (
-    <div className="space-y-8">
+    <div className="w-full space-y-8">
       <section className="space-y-4">
         <h1 className="text-center text-4xl font-semibold text-zinc-950 sm:text-4xl">
           Posts
@@ -27,7 +27,19 @@ async function PostsList() {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts");
 
   if (!response.ok) {
-    throw new Error(`Could not load posts (HTTP ${response.status})`);
+    return (
+      <div
+        role="alert"
+        className="rounded-md border border-red-200 bg-red-50 px-10 py-8 text-red-800 mx-10 my-10 text-center"
+      >
+        <p>
+          Не удалось загрузить посты, попробуйте{" "}
+          <Link className="text-blue-800 hover:text-blue-700 " href={`/posts`}>
+            перезагрузиться
+          </Link>
+        </p>
+      </div>
+    );
   }
 
   const apiPosts: ApiPost[] = await response.json();
@@ -35,7 +47,10 @@ async function PostsList() {
   return (
     <ul className="space-y-4">
       {apiPosts.map(({ id, title, body }) => (
-        <li key={id} className="hover:text-blue-900">
+        <li
+          key={id}
+          className="hover:text-blue-900 rounded-md border border-black bg-blue-100 px-6 py-7"
+        >
           <Link href={`/posts/${id}`}>
             <article>
               <h2 className="text-xl font-semibold">{title}</h2>
