@@ -4,7 +4,7 @@ export const instant = false;
 
 type TPostPage = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<Record<string, string>>;
+  searchParams?: Promise<Record<string, string | undefined>>;
 };
 type ApiPost = { title: string; body: string };
 
@@ -42,7 +42,13 @@ export default async function PostsPage({ params, searchParams }: TPostPage) {
         </h1>
 
         <p className="text-lg leading-8 text-zinc-700">{postData.body}</p>
-        <p>{`Доп. параметры: ${JSON.stringify(searchParamsData)}`}</p>
+
+        {typeof searchParamsData === "object" &&
+        Object.keys(searchParamsData).length > 0 ? (
+          <p>{`Доп. параметры: ${JSON.stringify(searchParamsData)}`}</p>
+        ) : (
+          <></>
+        )}
       </div>
     </article>
   );
