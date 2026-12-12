@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 type ApiPost = {
@@ -34,11 +35,13 @@ async function PostsList() {
   return (
     <ul className="space-y-4">
       {apiPosts.map(({ id, title, body }) => (
-        <li key={id}>
-          <article>
-            <h2 className="text-xl font-semibold">{title}</h2>
-            <p>{body}</p>
-          </article>
+        <li key={id} className="hover:text-blue-900">
+          <Link href={`/posts/${id}`}>
+            <article>
+              <h2 className="text-xl font-semibold">{title}</h2>
+              <p>{body}</p>
+            </article>
+          </Link>
         </li>
       ))}
     </ul>
