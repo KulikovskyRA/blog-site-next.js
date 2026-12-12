@@ -6,29 +6,20 @@ type TPostPage = {
   params: Promise<{ id: string }>;
   searchParams?: Promise<Record<string, string | undefined>>;
 };
-type ApiPost = { title: string; body: string };
 
-async function getPost(id: string): Promise<ApiPost | null> {
+export default async function PostsPage({ params, searchParams }: TPostPage) {
+  const { id } = await params;
+
   const response = await fetch(
     `https://jsonplaceholder.typicode.com/posts/${id}`,
     { cache: "force-cache" },
   );
 
-  if (!response.ok) {
-    throw new Error();
-  }
-
-  return await response.json();
-}
-
-export default async function PostsPage({ params, searchParams }: TPostPage) {
-  const { id } = await params;
-  const postData = await getPost(id);
-  const searchParamsData = await searchParams;
-
+  const postData = await response.json();
   if (!postData) {
     notFound();
   }
+  const searchParamsData = await searchParams;
 
   return (
     <article className="space-y-6">

@@ -1,6 +1,6 @@
 "use client";
 
-const error = ({ retry }: { retry: () => void }) => {
+const Error = ({ retry }: { retry: () => void }) => {
   return (
     <div className="flex, justify-center w-[100%]" role="alert">
       <div className="rounded-md border border-red-200 bg-red-50 px-10 py-8 text-red-800 mx-10 my-10 text-center">
@@ -13,4 +13,4 @@ const error = ({ retry }: { retry: () => void }) => {
   );
 };
 
-export default error;
+export default Error;
