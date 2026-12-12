@@ -9,20 +9,16 @@ type TPostPage = {
 type ApiPost = { title: string; body: string };
 
 async function getPost(id: string): Promise<ApiPost | null> {
-  try {
-    const response = await fetch(
-      `https://jsonplaceholder.typicode.com/posts/${id}`,
-      { cache: "force-cache" },
-    );
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts/${id}`,
+    { cache: "force-cache" },
+  );
 
-    if (!response.ok) {
-      return null;
-    }
-
-    return await response.json();
-  } catch {
-    return null;
+  if (!response.ok) {
+    throw new Error();
   }
+
+  return await response.json();
 }
 
 export default async function PostsPage({ params, searchParams }: TPostPage) {
