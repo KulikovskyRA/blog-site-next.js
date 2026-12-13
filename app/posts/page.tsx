@@ -1,9 +1,10 @@
-import { io } from "next/cache";
+import { cacheLife, cacheTag, io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { getPosts } from "@/src/lib";
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
 
 export default function PostsPage() {
   return (
@@ -15,14 +16,35 @@ export default function PostsPage() {
         <Suspense fallback={<p>Loading posts…</p>}>
           <PostsList />
         </Suspense>
+
+        <Suspense fallback={<p>Loading pecenbt posts…</p>}>
+          <RecentlyViewedPosts />
+        </Suspense>
       </section>
     </div>
   );
 }
 
+function RecentlyViewedPosts() {
+  const cookiesStore = cookies(); // - подобные функици делают рендер не статическим, а динамическим
+  // headers(); - подобные функици делают рендер не статическим, а динамическим
+
+  return (
+    <h1 className="text-center text-4xl font-semibold text-zinc-950 sm:text-4xl">
+      Recent:
+    </h1>
+  );
+}
+
+const getPostsWithCashing = async () => {
+  "use cache"; // - кеширование
+  cacheLife("days"); // - кеширование
+  cacheTag("allPosts"); // - кеширование
+  return getPosts();
+};
 async function PostsList() {
   await io();
-  const posts = await getPosts();
+  const posts = await getPostsWithCashing();
 
   if (!posts) {
     notFound();
