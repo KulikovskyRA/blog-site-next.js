@@ -2,13 +2,8 @@ import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { db } from "@/src/prisma/db";
-
-type TPost = {
-  id: number;
-  title: string;
-  body: string | null;
-};
+import { getPosts } from "@/app/api/db-functions";
+import { notFound } from "next/navigation";
 
 export default function PostsPage() {
   return (
@@ -26,28 +21,12 @@ export default function PostsPage() {
 }
 
 async function PostsList() {
-  // Моковый запрос на бэк
-  // const response = await fetch("https://jsonplaceholder.typicode.com/posts");
   await io();
-  const posts: TPost[] = await db.orm.public.Post.all();
+  const posts = await getPosts();
 
-  // if (!response.ok) {
-  //   return (
-  //     <div
-  //       role="alert"
-  //       className="rounded-md border border-red-200 bg-red-50 px-10 py-8 text-red-800 mx-10 my-10 text-center"
-  //     >
-  //       <p>
-  //         Не удалось загрузить посты, попробуйте{" "}
-  //         <Link className="text-blue-800 hover:text-blue-700 " href={`/posts`}>
-  //           перезагрузиться
-  //         </Link>
-  //       </p>
-  //     </div>
-  //   );
-  // }
-
-  // const apiPosts: ApiPost[] = await response.json();
+  if (!posts) {
+    notFound();
+  }
 
   return (
     <ul className="space-y-4">

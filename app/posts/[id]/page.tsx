@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 
+import { getPostById } from "@/app/api/db-functions";
+import { io } from "next/cache";
+
 export const instant = false;
 
 type TPostPage = {
@@ -9,13 +12,10 @@ type TPostPage = {
 
 export default async function PostsPage({ params, searchParams }: TPostPage) {
   const { id } = await params;
+  const postId = Number(id);
 
-  const response = await fetch(
-    `https://jsonplaceholder.typicode.com/posts/${id}`,
-    { cache: "force-cache" },
-  );
-
-  const postData = await response.json();
+  await io();
+  const postData = await getPostById(postId);
   if (!postData) {
     notFound();
   }
