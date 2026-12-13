@@ -17,9 +17,43 @@ export default function PostsPage() {
           <PostsList />
         </Suspense>
 
-        <Suspense fallback={<p>Loading pecenbt posts…</p>}>
+        <Suspense fallback={<p>Loading recent posts…</p>}>
           <RecentlyViewedPosts />
         </Suspense>
+
+        <section className="space-y-4 border-t border-zinc-200 pt-6">
+          <h2 className="text-xl font-semibold text-zinc-950">New post</h2>
+          <form className="space-y-4">
+            <label className="block space-y-2">
+              <span className="text-sm font-medium text-zinc-700">Title</span>
+              <input
+                name="title"
+                type="text"
+                required
+                className="h-10 w-full rounded-md border border-zinc-300 bg-zinc-…
+      transition-colors focus:border-zinc-500"
+              />
+            </label>
+
+            <label className="block space-y-2">
+              <span className="text-sm font-medium text-zinc-700">Body</span>
+              <input
+                name="body"
+                type="textA"
+                required
+                className="h-10 w-full rounded-md border border-zinc-300 bg-zinc-…
+      transition-colors focus:border-zinc-500"
+              />
+            </label>
+
+            <button
+              type="submit"
+              className="inline-flex min-h-10 w-full items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-700 active:bg-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 sm:w-auto"
+            >
+              Publish post
+            </button>
+          </form>
+        </section>
       </section>
     </div>
   );
@@ -30,9 +64,10 @@ function RecentlyViewedPosts() {
   // headers(); - подобные функици делают рендер не статическим, а динамическим
 
   return (
-    <h1 className="text-center text-4xl font-semibold text-zinc-950 sm:text-4xl">
-      Recent:
-    </h1>
+    <></>
+    // <h1 className="text-center text-4xl font-semibold text-zinc-950 sm:text-4xl">
+    //   Recent:
+    // </h1>
   );
 }
 
