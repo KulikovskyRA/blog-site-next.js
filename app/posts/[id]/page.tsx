@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { getPostById } from "@/app/api/db-functions";
+import { getPostById } from "@/src/lib";
 import { io } from "next/cache";
 
 export const instant = false;
