@@ -11,3 +11,7 @@ export async function getPostById(id: number) {
 export async function createPost(title: string, body: string) {
   return db.orm.public.Post.create({ title, body });
 }
+
+export async function deletePost(id: number) {
+  return db.orm.public.Post.where({ id }).deleteAndCount();
+}
