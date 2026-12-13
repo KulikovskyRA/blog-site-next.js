@@ -1,12 +1,30 @@
-import { cacheLife, cacheTag, io } from "next/cache";
+import {
+  cacheLife,
+  cacheTag,
+  io,
+  // revalidatePath,
+  // revalidateTag,
+  updateTag,
+} from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { getPosts } from "@/src/lib";
+import { getPosts, createPost } from "@/src/lib";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 
 export default function PostsPage() {
+  async function createPostFunc(formData: FormData) {
+    "use server";
+    const title = String(formData.get("title") ?? "").trim();
+    const body = String(formData.get("body") ?? "").trim();
+    await createPost(title, body);
+    // revalidatePath("/posts"); // -	Когда нужно обновить конкретную страницу или layout по пути. Минус в том, что если на другом роуте также будет показан список постов, то он не обновится
+    updateTag("allPosts"); // - Когда пользователь меняет данные через Server Action и должен сразу увидеть результат. Кэш по тегу истекает сразу, и Next.js дожидается свежих данных.
+
+    // revalidateTag("allPosts", "max") // - Когда нужно обновить данные по тегу и допустимо ненадолго показать старую версию.
+  }
+
   return (
     <div className="w-full space-y-8">
       <section className="space-y-4">
@@ -23,7 +41,7 @@ export default function PostsPage() {
 
         <section className="space-y-4 border-t border-zinc-200 pt-6">
           <h2 className="text-xl font-semibold text-zinc-950">New post</h2>
-          <form className="space-y-4">
+          <form action={createPostFunc} className="space-y-4">
             <label className="block space-y-2">
               <span className="text-sm font-medium text-zinc-700">Title</span>
               <input

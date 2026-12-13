@@ -7,3 +7,7 @@ export async function getPosts() {
 export async function getPostById(id: number) {
   return db.orm.public.Post.where({ id }).first();
 }
+
+export async function createPost(title: string, body: string) {
+  return db.orm.public.Post.create({ title, body });
+}

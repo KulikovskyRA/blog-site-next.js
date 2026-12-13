@@ -1,1 +1,1 @@
-export { getPostById, getPosts } from "./posts";
+export { createPost, getPostById, getPosts } from "./posts";
