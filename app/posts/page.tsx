@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -27,6 +28,7 @@ export default function PostsPage() {
 async function PostsList() {
   // Моковый запрос на бэк
   // const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+  await io();
   const posts: TPost[] = await db.orm.public.Post.all();
 
   // if (!response.ok) {
