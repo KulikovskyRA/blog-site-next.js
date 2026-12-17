@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CreatePostDialog } from "@/app-components/features/create-post";
 
 const Header = () => {
   return (
-    <header className="flex h-14 items-center justify-between border-zinc-200 px-4 sm:px-6">
+    <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-zinc-200 px-4 py-2 sm:px-6">
       <Link
         href="/"
         className="flex items-center gap-3 font-semibold"
@@ -12,7 +13,15 @@ const Header = () => {
         <Image src="/next.svg" alt="" width={89} height={18} priority />
       </Link>
 
-      <nav className="flex gap-4">
+      <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <CreatePostDialog />
+        <Link
+          href="/posts/new"
+          className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-85"
+        >
+          Создать пост
+        </Link>
+
         <Link href="/" className="text-1xl hover:text-zinc-950">
           На главную
         </Link>
