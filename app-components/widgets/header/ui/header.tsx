@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CreatePostDialog } from "@/app-components/features/create-post";
+import { FastPostDialog } from "@/app-components/features/fast-post";
 
 const Header = () => {
   return (
@@ -14,7 +14,7 @@ const Header = () => {
       </Link>
 
       <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <CreatePostDialog />
+        <FastPostDialog />
         <Link
           href="/posts/new"
           className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-85"

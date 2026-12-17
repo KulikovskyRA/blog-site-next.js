@@ -2,7 +2,7 @@
 
 import { useId, useRef } from "react";
 
-export function CreatePostDialog() {
+export function FastPostDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();
   const postTitleId = useId();
