@@ -2,7 +2,7 @@ import { cacheLife, cacheTag, io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { getPosts } from "@/src/lib";
+import serverActions from "@/src/lib";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 
@@ -41,7 +41,7 @@ const getPostsWithCashing = async () => {
   "use cache"; // - кеширование
   cacheLife("days"); // - кеширование
   cacheTag("allPosts"); // - кеширование
-  return getPosts();
+  return serverActions.post.getAll();
 };
 async function PostsList() {
   await io();

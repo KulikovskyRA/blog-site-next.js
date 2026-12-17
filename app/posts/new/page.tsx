@@ -1,6 +1,6 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { createPost } from "@/src/lib";
+import serverActions from "@/src/lib";
 
 export default function NewPostPage() {
   async function publishPost(formData: FormData) {
@@ -11,7 +11,7 @@ export default function NewPostPage() {
     if (!title || !body) {
       return;
     }
-    await createPost(title, body);
+    await serverActions.post.create(title, body);
     updateTag("allPosts");
     redirect("/posts");
   }

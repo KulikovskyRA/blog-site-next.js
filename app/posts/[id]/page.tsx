@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { getPostById } from "@/src/lib";
+import serverActions from "@/src/lib";
 import { io } from "next/cache";
 
 export const instant = false;
@@ -15,7 +15,7 @@ export default async function PostsPage({ params, searchParams }: TPostPage) {
   const postId = Number(id);
 
   await io();
-  const postData = await getPostById(postId);
+  const postData = await serverActions.post.getById(postId);
   if (!postData) {
     notFound();
   }

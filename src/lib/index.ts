@@ -1,1 +1,5 @@
-export { createPost, getPostById, getPosts } from "./posts";
+import { post } from "./posts";
+
+const serverActions = { post };
+
+export default serverActions;
