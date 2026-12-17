@@ -7,6 +7,10 @@ export default function NewPostPage() {
     "use server";
     const title = String(formData.get("title") ?? "").trim();
     const body = String(formData.get("body") ?? "").trim();
+
+    if (!title || !body) {
+      return;
+    }
     await createPost(title, body);
     updateTag("allPosts");
     redirect("/posts");
@@ -17,25 +21,40 @@ export default function NewPostPage() {
       <h1 className="text-3xl font-semibold">Создать новый пост</h1>
 
       <form action={publishPost} className="space-y-4">
-        <label className="block space-y-2">
-          <span className="text-sm font-medium">Название поста</span>
-          <input
-            name="title"
-            type="text"
-            required
-            className="w-full rounded-md border border-zinc-400 px-3 py-2"
-          />
-        </label>
+        <div className="grid gap-1">
+          <label className="block space-y-2">
+            <span className="text-sm font-medium">Название поста</span>
+            <input
+              name="title"
+              type="text"
+              required
+              pattern={".*\\S.*"}
+              placeholder="Введите название поста"
+              aria-describedby="post-title-hint"
+              className="w-full rounded-md border border-zinc-400 px-3 py-2"
+            />
+          </label>
+          <p id="post-title-hint" className="text-xs text-zinc-500 dark:text-zinc-400">
+            Название должно содержать хотя бы один символ, кроме пробела.
+          </p>
+        </div>
 
-        <label className="block space-y-2">
-          <span className="text-sm font-medium">Текст поста</span>
-          <textarea
-            name="body"
-            rows={10}
-            required
-            className="w-full resize-y rounded-md border border-zinc-400 px-3 py-2"
-          />
-        </label>
+        <div className="grid gap-1">
+          <label className="grid gap-2">
+            <span className="text-sm font-medium">Текст поста</span>
+            <textarea
+              name="body"
+              rows={10}
+              required
+              className="w-full resize-y rounded-md border border-zinc-400 px-3 py-2"
+              placeholder="Введите текст поста"
+              aria-describedby="post-body-hint"
+            />
+          </label>
+          <p id="post-body-hint" className="text-xs text-zinc-500 dark:text-zinc-400">
+            Текст должен содержать хотя бы один символ, кроме пробела.
+          </p>
+        </div>
 
         <button
           type="submit"
