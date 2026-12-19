@@ -21,9 +21,9 @@ export async function register(_previousError: string, formData: FormData) {
     // useActionState сохранит возвращённую строку в error формы регистрации.
     return "Введите логин длиной до 64 символов.";
   }
-  if ([...password].length < 15 || truncates(password)) {
+  if ([...password].length < 6 || truncates(password)) {
     // Форма покажет это сообщение под полями.
-    return "Пароль должен содержать минимум 15 символов и занимать до 72 байт.";
+    return "Пароль должен содержать минимум 6 символов";
   }
 
   const bcryptCost = 10;

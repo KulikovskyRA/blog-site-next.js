@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { db } from "@/src/prisma/db";
 
@@ -33,6 +34,7 @@ export async function getSessionUserId() {
   const token = (await cookies()).get(cookieName)?.value;
   if (!token) return null;
 
+  await io();
   const session = await db.orm.public.Session.where({
     tokenHash: hashToken(token),
   }).first();
