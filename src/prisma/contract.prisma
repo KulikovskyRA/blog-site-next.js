@@ -5,6 +5,16 @@ model User {
   login        String @unique
   passwordHash String
   posts        Post[]
+  sessions     Session[]
+}
+
+model Session {
+  tokenHash String   @id
+  userId    Int
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Post {
