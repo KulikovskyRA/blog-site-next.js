@@ -1,8 +1,35 @@
 import Link from "next/link";
 import Image from "next/image";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { FastPostDialog } from "@/app-components/features/fast-post";
+import { deleteSession, getSessionUserId } from "@/app-components/shared/auth";
 
-const Header = () => {
+async function SessionNavigation() {
+  async function signOut() {
+    "use server";
+    await deleteSession();
+    redirect("/auth");
+  }
+
+  if ((await getSessionUserId()) !== null) {
+    return (
+      <form action={signOut}>
+        <button type="submit" className="cursor-pointer text-1xl hover:text-zinc-950">
+          Выйти
+        </button>
+      </form>
+    );
+  }
+
+  return (
+    <Link href="/auth" className="text-1xl hover:text-zinc-950">
+      Войти
+    </Link>
+  );
+}
+
+export function Header() {
   return (
     <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-zinc-200 px-4 py-2 sm:px-6">
       <Link
@@ -33,12 +60,10 @@ const Header = () => {
         >
           Посты
         </Link>
-        <Link href="/auth" className="text-1xl hover:text-zinc-950">
-          Войти
-        </Link>
+        <Suspense>
+          <SessionNavigation />
+        </Suspense>
       </nav>
     </header>
   );
-};
-
-export default Header;
+}
