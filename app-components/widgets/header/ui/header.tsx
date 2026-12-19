@@ -33,6 +33,9 @@ const Header = () => {
         >
           Посты
         </Link>
+        <Link href="/auth" className="text-1xl hover:text-zinc-950">
+          Войти
+        </Link>
       </nav>
     </header>
   );
