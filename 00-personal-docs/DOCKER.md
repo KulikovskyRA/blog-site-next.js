@@ -29,12 +29,12 @@ Get-ChildItem -Force -Name
 
 Файлы должны лежать рядом с `package.json` и `package-lock.json`. Проверь, что редактор не добавил расширение `.txt`.
 
-| Файл | Для чего нужен |
-| --- | --- |
-| [Dockerfile](Dockerfile) | Собирает образ блога из Linux-образа Node.js 24. Команды `RUN npm ci` и `RUN npm run build` выполняются при сборке, а `CMD` запускает Next.js при старте контейнера. |
-| [.dockerignore](.dockerignore) | Исключает локальные зависимости, результаты сборки и файлы окружения из контекста Docker. |
-| `.env.docker` | Хранит пароль PostgreSQL для запуска через Compose. Файл исключён из Git. |
-| [compose.yaml](compose.yaml) | Описывает приложение, отдельный контейнер PostgreSQL, подключение между ними и том для данных. |
+| Файл                           | Для чего нужен                                                                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Dockerfile](Dockerfile)       | Собирает образ блога из Linux-образа Node.js 24. Команды `RUN npm ci` и `RUN npm run build` выполняются при сборке, а `CMD` запускает Next.js при старте контейнера. |
+| [.dockerignore](.dockerignore) | Исключает локальные зависимости, результаты сборки и файлы окружения из контекста Docker.                                                                            |
+| `.env.docker`                  | Хранит пароль PostgreSQL для запуска через Compose. Файл исключён из Git.                                                                                            |
+| [compose.yaml](compose.yaml)   | Описывает приложение, отдельный контейнер PostgreSQL, подключение между ними и том для данных.                                                                       |
 
 ### Заполни `.dockerignore` перед сборкой
 
@@ -117,13 +117,25 @@ docker compose --env-file .env.docker ps
 
 ## 4. Управляй запущенным проектом
 
-| Действие | Команда в PowerShell |
-| --- | --- |
-| Запустить блог и базу снова | `docker compose --env-file .env.docker up -d` |
-| Посмотреть состояние | `docker compose --env-file .env.docker ps` |
-| Смотреть логи блога | `docker compose --env-file .env.docker logs -f app` |
-| Посмотреть логи базы | `docker compose --env-file .env.docker logs db` |
-| Пересобрать блог после изменения кода | `docker compose --env-file .env.docker up -d --build app` |
-| Остановить проект с сохранением данных | `docker compose --env-file .env.docker down` |
+| Действие                               | Команда в PowerShell                                      |
+| -------------------------------------- | --------------------------------------------------------- |
+| Запустить блог и базу снова            | `docker compose --env-file .env.docker up -d`             |
+| Посмотреть состояние                   | `docker compose --env-file .env.docker ps`                |
+| Смотреть логи блога                    | `docker compose --env-file .env.docker logs -f app`       |
+| Посмотреть логи базы                   | `docker compose --env-file .env.docker logs db`           |
+| Пересобрать блог после изменения кода  | `docker compose --env-file .env.docker up -d --build app` |
+| Остановить проект с сохранением данных | `docker compose --env-file .env.docker down`              |
 
 При просмотре логов `Ctrl+C` завершает просмотр. Если в проекте появились новые миграции, повтори команды сборки, миграции и запуска из шага 3. Данные базы хранятся в томе `postgres_data`. Команда `down -v` удаляет этот том вместе с постами и учётными записями.
+
+## 5. Выход из docker
+
+Если выбрать Quit Docker Desktop через значок Docker рядом с часами, движок Docker и его контейнеры остановятся. Просто закрыть окно крестиком недостаточно.
+
+После выхода из Docker можешь проверить в PowerShell, остались ли запущенные среды:
+
+```powershell
+wsl --list --running
+```
+
+Если vmmemWSL всё ещё занимает память и ты сейчас не работаешь ни в одной среде WSL, выполни wsl --shutdown. Эта команда сразу остановит все запущенные среды WSL и их виртуальную машину.

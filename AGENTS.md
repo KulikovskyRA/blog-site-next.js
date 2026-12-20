@@ -70,3 +70,9 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Создавай ветку командой `git switch --no-track -c <branch> <base>`. Настраивай upstream только на одноимённую удалённую ветку. Если её ещё нет, upstream можно настроить при первом разрешённом push.
 - После создания ветки и перед коммитом или push проверяй `git branch -vv` и `git rev-parse --abbrev-ref --symbolic-full-name "@{upstream}"`. При несовпадении имён остановись и сообщи об этом. При первом разрешённом push используй `git push --set-upstream origin HEAD:refs/heads/<branch>` и затем проверь upstream.
 - Предлагай сообщения коммитов в формате `<type>: <short English description>`. Добавляй идентификатор задачи после двоеточия, если он известен.
+
+### Личные заметки владельца
+
+Каталог `00-personal-docs/` предназначен для владельца проекта.
+При обычной работе исключай его из поиска и сбора контекста.
+Открывай файлы из него только по прямой просьбе пользователя.
