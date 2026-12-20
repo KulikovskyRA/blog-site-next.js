@@ -15,7 +15,10 @@ async function SessionNavigation() {
   if ((await getSessionUserId()) !== null) {
     return (
       <form action={signOut}>
-        <button type="submit" className="cursor-pointer text-1xl hover:text-zinc-950">
+        <button
+          type="submit"
+          className="cursor-pointer text-1xl hover:text-zinc-950"
+        >
           Выйти
         </button>
       </form>
@@ -29,7 +32,7 @@ async function SessionNavigation() {
   );
 }
 
-export function Header() {
+export async function Header() {
   return (
     <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-zinc-200 px-4 py-2 sm:px-6">
       <Link
@@ -41,13 +44,17 @@ export function Header() {
       </Link>
 
       <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <FastPostDialog />
-        <Link
-          href="/posts/new"
-          className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-85"
-        >
-          Создать пост
-        </Link>
+        {(await getSessionUserId()) !== null && (
+          <>
+            <FastPostDialog />
+            <Link
+              href="/posts/new"
+              className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-85"
+            >
+              Создать пост
+            </Link>
+          </>
+        )}
 
         <Link href="/" className="text-1xl hover:text-zinc-950">
           На главную
