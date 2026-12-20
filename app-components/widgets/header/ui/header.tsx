@@ -5,6 +5,41 @@ import { Suspense } from "react";
 import { FastPostDialog } from "@/app-components/features/fast-post";
 import { deleteSession, getSessionUserId } from "@/app-components/shared/auth";
 
+export function Header() {
+  return (
+    <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-zinc-200 px-4 py-2 sm:px-6">
+      <Link
+        href="/"
+        className="flex items-center gap-3 font-semibold"
+        aria-label="На главную"
+      >
+        <Image src="/next.svg" alt="" width={89} height={18} priority />
+      </Link>
+
+      <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Suspense fallback={null}>
+          <CreatePostsButtons />
+        </Suspense>
+
+        <Link href="/" className="text-1xl hover:text-zinc-950">
+          На главную
+        </Link>
+
+        <Link
+          // prefetch={false} //prefetch используется для того, чтобы предвыполний фетч и сразу его при клике открыть, это можно отключить есть нужно
+          href="/posts"
+          className="text-1xl hover:text-zinc-950"
+        >
+          Посты
+        </Link>
+        <Suspense fallback={null}>
+          <SessionNavigation />
+        </Suspense>
+      </nav>
+    </header>
+  );
+}
+
 async function SessionNavigation() {
   async function signOut() {
     "use server";
@@ -32,45 +67,18 @@ async function SessionNavigation() {
   );
 }
 
-export async function Header() {
-  return (
-    <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-zinc-200 px-4 py-2 sm:px-6">
-      <Link
-        href="/"
-        className="flex items-center gap-3 font-semibold"
-        aria-label="На главную"
-      >
-        <Image src="/next.svg" alt="" width={89} height={18} priority />
-      </Link>
-
-      <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {(await getSessionUserId()) !== null && (
-          <>
-            <FastPostDialog />
-            <Link
-              href="/posts/new"
-              className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-85"
-            >
-              Создать пост
-            </Link>
-          </>
-        )}
-
-        <Link href="/" className="text-1xl hover:text-zinc-950">
-          На главную
-        </Link>
-
+async function CreatePostsButtons() {
+  if ((await getSessionUserId()) !== null)
+    return (
+      <>
+        <FastPostDialog />
         <Link
-          // prefetch={false} //prefetch используется для того, чтобы предвыполний фетч и сразу его при клике открыть, это можно отключить есть нужно
-          href="/posts"
-          className="text-1xl hover:text-zinc-950"
+          href="/posts/new"
+          className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-85"
         >
-          Посты
+          Создать пост
         </Link>
-        <Suspense>
-          <SessionNavigation />
-        </Suspense>
-      </nav>
-    </header>
-  );
+      </>
+    );
+  return null;
 }
